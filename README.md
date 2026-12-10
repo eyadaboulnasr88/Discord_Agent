@@ -31,7 +31,7 @@ discord-activities-guide-agent/
 
 1. Clone the official `discord/discord-api-docs` repository.
 2. Load `developers/activities/**/*.mdx` recursively and `developers/tutorials/*.mdx`.
-3. Add one supplemental official Gateway reference, `developers/topics/opcodes-and-status-codes.mdx`, because the assignment explicitly asks for a Gateway close-code sample not contained in the two primary source directories.
+3. Add one supplemental official Gateway reference, `developers/topics/opcodes-and-status-codes.mdx`
 4. Clean MDX and split documents into heading-based chunks.
 5. Embed chunks with Ollama `nomic-embed-text`.
 6. Store vectors in Chroma with cosine distance.
@@ -100,7 +100,6 @@ Each result includes source path, section heading, and a content excerpt. The co
 
 The Gateway sample uses the supplemental official `developers/topics/opcodes-and-status-codes.mdx` page. The Linked Roles sample uses the official `developers/tutorials/configuring-app-metadata-for-linked-roles.mdx` tutorial.
 
-The final validation cell also asserts that the Gateway context contains code `4010`, the “Invalid shard” description, and the non-reconnect value, and that the Linked Roles context contains all five environment-variable names requested by the tutorial.
 
 ### 6. LangGraph agent and graph
 
@@ -123,18 +122,9 @@ The notebook trace helpers print:
 - Tool result / observation.
 - Final assistant answer.
 
-The required categories are included:
-1. Docs only — CSP / external backend.
-2. Docs only — Gateway Invalid Shard.
-3. Time only — today's date.
-4. Both tools — Linked Roles, followed by `.env` variables and today's date in a comment header.
-5. No tool — greeting.
+##  live public Discord status API
 
-The final cell asserts the expected tools were called, that the greeting used no tools, and that key Gateway and Linked Roles context was retrieved. Keep the resulting PASS output in the final saved notebook.
-
-## Selected bonus: live public Discord status API
-
-The project includes the selected bonus tool `check_discord_status()`, which calls:
+The project includes  `check_discord_status()`, which calls:
 
 `https://discordstatus.com/api/v2/status.json`
 
