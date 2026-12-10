@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+chroma_discord_docs/
+ollama/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.env

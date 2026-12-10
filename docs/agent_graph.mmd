@@ -1,0 +1,8 @@
+flowchart TD
+    A([START]) --> B[Agent / Qwen3]
+    B -->|tool call| C[ToolNode]
+    C --> B
+    B -->|no tool call| D([END])
+    C --- E[search_discord_docs]
+    C --- F[get_time]
+    C --- G[check_discord_status]
